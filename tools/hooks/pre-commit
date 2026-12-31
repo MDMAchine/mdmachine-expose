@@ -1,0 +1,5 @@
+#!/bin/sh
+# Clean-room gate, pre-commit. Install once per clone: git config core.hooksPath tools/hooks
+top="$(git rev-parse --show-toplevel)" || exit 1
+exec "${PYTHON:-python}" "${CLEANROOM_GATE:-$top/tools/cleanroom_gate.py}" check \
+  --repo "$top" --hashes "${CLEANROOM_HASHES:-$top/tools/cleanroom_blocklist.json}"
